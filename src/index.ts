@@ -38,7 +38,7 @@ addEntrypoint({
   key: 'overview',
   description: 'Free overview of next 5 upcoming space launches from Launch Library 2',
   input: z.object({}),
-  price: '0',
+  price: '0.0001',
   handler: async () => {
     const data = await fetchJSON(`${LL2_BASE}/launch/upcoming/?limit=5&mode=list`);
     const launches = data.results.map((l: any) => ({
@@ -67,7 +67,7 @@ addEntrypoint({
   key: 'launch-details',
   description: 'Get detailed information about a specific launch by ID',
   input: z.object({ launchId: z.string().describe('Launch UUID from Launch Library 2') }),
-  price: '1000',
+  price: '0.001',
   handler: async (ctx) => {
     const data = await fetchJSON(`${LL2_BASE}/launch/${ctx.input.launchId}/`);
     return {
@@ -118,7 +118,7 @@ addEntrypoint({
     endDate: z.string().describe('End date in ISO format (YYYY-MM-DD)'),
     limit: z.number().optional().default(20),
   }),
-  price: '2000',
+  price: '0.002',
   handler: async (ctx) => {
     const url = `${LL2_BASE}/launch/?net__gte=${ctx.input.startDate}&net__lte=${ctx.input.endDate}&limit=${ctx.input.limit}&mode=list`;
     const data = await fetchJSON(url);
@@ -151,7 +151,7 @@ addEntrypoint({
     provider: z.string().describe('Provider name to search (e.g., "SpaceX", "Rocket Lab", "ULA")'),
     limit: z.number().optional().default(10),
   }),
-  price: '2000',
+  price: '0.002',
   handler: async (ctx) => {
     const url = `${LL2_BASE}/launch/upcoming/?search=${encodeURIComponent(ctx.input.provider)}&limit=${ctx.input.limit}&mode=list`;
     const data = await fetchJSON(url);
@@ -182,7 +182,7 @@ addEntrypoint({
   input: z.object({
     launchIds: z.array(z.string()).min(2).max(5).describe('Array of launch IDs to compare'),
   }),
-  price: '3000',
+  price: '0.003',
   handler: async (ctx) => {
     const results = await Promise.all(
       ctx.input.launchIds.map(async (id) => {
@@ -223,7 +223,7 @@ addEntrypoint({
     limit: z.number().optional().default(10),
     includeSpaceX: z.boolean().optional().default(true).describe('Include SpaceX-specific data'),
   }),
-  price: '5000',
+  price: '0.005',
   handler: async (ctx) => {
     // Fetch from Launch Library 2
     const ll2Data = await fetchJSON(`${LL2_BASE}/launch/upcoming/?limit=${ctx.input.limit}&mode=detailed`);
@@ -318,7 +318,7 @@ addEntrypoint({
   input: z.object({
     windowMs: z.number().optional().describe('Time window in ms'),
   }),
-  price: '0',
+  price: '0.0001',
   handler: async (ctx) => {
     const tracker = agent.analytics?.paymentTracker;
     if (!tracker) {
@@ -343,7 +343,7 @@ addEntrypoint({
     windowMs: z.number().optional(),
     limit: z.number().optional().default(50),
   }),
-  price: '0',
+  price: '0.0001',
   handler: async (ctx) => {
     const tracker = agent.analytics?.paymentTracker;
     if (!tracker) {
@@ -358,7 +358,7 @@ addEntrypoint({
   key: 'analytics-csv',
   description: 'Export payment data as CSV',
   input: z.object({ windowMs: z.number().optional() }),
-  price: '0',
+  price: '0.0001',
   handler: async (ctx) => {
     const tracker = agent.analytics?.paymentTracker;
     if (!tracker) {
